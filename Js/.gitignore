@@ -1,0 +1,17 @@
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Dependências
+/vendor/
+
+# Logs
+*.log
+
+# Configurações do editor
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.tmp
