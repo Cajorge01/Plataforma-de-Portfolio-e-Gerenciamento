@@ -1,0 +1,77 @@
+1. administrador
+Campo	Tipo
+id	INT PK
+nome	VARCHAR(100)
+email	VARCHAR(150) UNIQUE
+senha	VARCHAR(255)
+criado_em	DATETIME
+2. produto
+Campo	Tipo
+id	INT PK
+nome	VARCHAR(150)
+sku	VARCHAR(8) UNIQUE
+descricao	TEXT
+preco	DECIMAL(10,2)
+marca_id	INT FK
+categoria_id	INT FK
+link_shopee	TEXT
+link_mercado_livre	TEXT
+ativo	TINYINT(1)
+destaque	TINYINT(1)
+criado_em	DATETIME
+atualizado_em	DATETIME
+O SKU fica aqui porque é igual para todas as cores e numerações do produto.
+3. marca
+Campo	Tipo
+id	INT PK
+nome	VARCHAR(100)
+logo	VARCHAR(255)
+ativo	TINYINT(1)
+4. categoria
+Campo	Tipo
+id	INT PK
+nome	VARCHAR(100)
+descricao	TEXT
+ativo	TINYINT(1)
+5. cor
+Campo	Tipo
+id	INT PK
+nome	VARCHAR(50)
+6. produto_cor
+Campo	Tipo
+id	INT PK
+produto_id	INT FK
+cor_id	INT FK
+imagem	VARCHAR(255)
+Cada cor terá uma imagem própria.
+7. tamanho
+Campo	Tipo
+id	INT PK
+nome	VARCHAR(20)
+8. produto_cor_tamanho
+Campo	Tipo
+id	INT PK
+produto_cor_id	INT FK
+tamanho_id	INT FK
+codigo_barras	VARCHAR(30) UNIQUE, NULL
+Essa última tabela registra quais tamanhos existem em cada cor. Também reservei um campo para o código de barras, que explicarei abaixo.
+2. Como ficam os relacionamentos
+PRODUTO
+
+SKU: 1234.567
+
+PRODUTO_COR
+
+Preto — imagem preta
+
+Branco — imagem branca
+
+Cinza — imagem cinza
+
+PRODUTO_COR_TAMANHO
+
+Preto: 37, 38, 39
+
+Branco: 38, 39, 40
+
+Marca e categoria também se relacionam diretamente com produto, cada uma em uma relação de um para muitos.
